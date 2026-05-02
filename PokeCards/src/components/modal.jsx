@@ -1,7 +1,11 @@
-function Modal({ pokemon, cerrar }) {
+import PayPalButton from "./PayPalButton";
+
+function Modal({ pokemon, cerrar, onComprar }) {
   const sprite =
     pokemon.sprites.other["official-artwork"].front_default ||
     pokemon.sprites.front_default;
+
+  const precio = (pokemon.base_experience || 50).toString();
 
   return (
     <div className="modal-fondo" onClick={cerrar}>
@@ -10,22 +14,21 @@ function Modal({ pokemon, cerrar }) {
 
         <img src={sprite} alt={pokemon.name} />
 
-        <p><strong>ID:</strong> {pokemon.id}</p>
-
         <p>
-          <strong>Tipos:</strong>{" "}
+          <strong>Tipo:</strong>{" "}
           {pokemon.types.map(t => t.type.name).join(", ")}
         </p>
 
-        <p><strong>Altura:</strong> {pokemon.height}</p>
-        <p><strong>Peso:</strong> {pokemon.weight}</p>
+        <p><strong>Precio:</strong> ${precio}</p>
 
-        <h3>Stats</h3>
-        {pokemon.stats.map((stat) => (
-          <p key={stat.stat.name}>
-            {stat.stat.name}: {stat.base_stat}
-          </p>
-        ))}
+        {/* 💳 PAYPAL */}
+        <PayPalButton
+          monto={precio}
+          onSuccess={() => {
+            onComprar(pokemon.id); // 👈 guardar compra
+            cerrar();
+          }}
+        />
 
         <button onClick={cerrar}>Cerrar</button>
       </div>

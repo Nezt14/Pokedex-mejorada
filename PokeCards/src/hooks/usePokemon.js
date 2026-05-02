@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 const BASE_URL = "https://pokeapi.co/api/v2";
-export function usePokemon(limit = 20) {
+export function usePokemon(limit = 25) {
     const [pokemonList, setPokemonList] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);

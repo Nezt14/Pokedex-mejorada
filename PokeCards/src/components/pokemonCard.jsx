@@ -1,3 +1,6 @@
+import { useState } from "react";
+import PayPalButton from "./PayPalButton";
+
 const TYPE_COLORS = {
     fire: "#ff6b35",
     water: "#4fc3f7",
@@ -18,21 +21,24 @@ const TYPE_COLORS = {
     ghost: "#5c6bc0",
     steel: "#78909c",
 };
-export function PokemonCard({ pokemon, onClick }) {
-    const types = pokemon.types.map((t) => t.type.name);
+
+export function PokemonCard({ pokemon, comprado, onClick }) {
+    const types = pokemon.types?.map((t) => t.type.name) || [];
     const mainColor = TYPE_COLORS[types[0]] || "#bcaaa4";
+
     const sprite =
-        pokemon.sprites.other["official-artwork"].front_default ||
+        pokemon.sprites.other?.["official-artwork"]?.front_default ||
         pokemon.sprites.front_default;
+
     return (
         <div
-            className="pokemon-card"
+            className={`pokemon-card ${!comprado ? "bloqueado" : ""}`}
             style={{ "--card-color": mainColor }}
+            onClick={onClick}
         >
-            <span className="pokemon-id">#{String(pokemon.id).padStart(3,
-                "0")}</span>
             <img src={sprite} alt={pokemon.name} />
             <h2>{pokemon.name}</h2>
+
             <div className="types">
                 {types.map((type) => (
                     <span
@@ -44,16 +50,10 @@ export function PokemonCard({ pokemon, onClick }) {
                     </span>
                 ))}
             </div>
-            <div
-                className="pokemon-card"
-                style={{ "--card-color": mainColor }}
-                onClick={onClick}
-            ></div>
-            <div className="stats">
-                <span>HP {pokemon.stats[0].base_stat}</span>
-                <span>ATK {pokemon.stats[1].base_stat}</span>
-                <span>DEF {pokemon.stats[2].base_stat}</span>
-            </div>
+            
+
+            {comprado && <span className="comprado">✔ Comprado</span>}
         </div>
+        
     );
 }
