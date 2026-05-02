@@ -26,6 +26,12 @@ function App() {
     }
   };
 
+  const tipos = [
+    "todos", "fire", "water", "grass", "electric", "psychic", "ice", "dragon",
+    "dark", "fairy", "normal", "fighting", "flying", "poison", "ground",
+    "rock", "bug", "ghost", "steel"
+  ];
+
   const filtered = pokemonList.filter((p) =>
     p.name.toLowerCase().includes(search.toLowerCase()) &&
     (tipoSeleccionado === "todos" ||
@@ -33,7 +39,7 @@ function App() {
   );
 
   if (error) return <p className="error">Error: {error}</p>;
-  
+
 
   return (
     <div className="app">
@@ -44,9 +50,14 @@ function App() {
       </header>
 
       <div className="filtros">
-        <Boton tipo="todos" setTipoSeleccionado={setTipoSeleccionado} activo={tipoSeleccionado === "todos"} />
-        <Boton tipo="fire" setTipoSeleccionado={setTipoSeleccionado} activo={tipoSeleccionado === "fire"} />
-        <Boton tipo="water" setTipoSeleccionado={setTipoSeleccionado} activo={tipoSeleccionado === "water"} />
+        {tipos.map((tipo) => (
+          <Boton
+            key={tipo}
+            tipo={tipo}
+            setTipoSeleccionado={setTipoSeleccionado}
+            activo={tipoSeleccionado === tipo}
+          />
+        ))}
       </div>
 
       {loading ? (

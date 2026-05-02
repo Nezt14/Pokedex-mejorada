@@ -50,7 +50,6 @@ export function PokemonCard({ pokemon, comprado, onClick }) {
                     </span>
                 ))}
             </div>
-            
 
             {comprado && <span className="comprado">✔ Comprado</span>}
         </div>
